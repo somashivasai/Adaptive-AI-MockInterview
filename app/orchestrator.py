@@ -7,6 +7,7 @@ from app.agents.interviewer import build_interviewer
 from app.agents.evaluator import build_evaluator
 from app.agents.coach import build_coach
 
+
 class InterviewOrchestrator:
     def __init__(self, client: AzureOpenAIResponsesClient):
         self.client = client
@@ -54,7 +55,13 @@ Return the JSON evaluation.
         state.last_scores = evaluation
         return evaluation
 
-    async def generate_feedback(self, state: InterviewState, question: str, answer: str, evaluation: Dict[str, Any]) -> str:
+    async def generate_feedback(
+        self,
+        state: InterviewState,
+        question: str,
+        answer: str,
+        evaluation: Dict[str, Any],
+    ) -> str:
         prompt = f"""
 RESUME (for truth constraint):
 {state.resume_text}
@@ -72,8 +79,8 @@ EVALUATION JSON:
         result = await self.coach.run(prompt)
         return result.text.strip()
 
-    async def run_turn(self, state: InterviewState, answer: str) -> Turn:
-        question = await self.ask_question(state)
+    # UPDATED: accept the question you already asked in main.py
+    async def run_turn(self, state: InterviewState, question: str, answer: str) -> Turn:
         evaluation = await self.evaluate_answer(state, question, answer)
         feedback = await self.generate_feedback(state, question, answer, evaluation)
 
@@ -94,9 +101,12 @@ EVALUATION JSON:
     def _history_summary(self, state: InterviewState) -> str:
         if not state.history:
             return "No prior turns."
+
         # Keep it short to avoid token bloat
         lines = []
-        for i, t in enumerate(state.history[-3:], start=max(1, len(state.history)-2)):
+        # enumerate from the correct turn index (purely for display)
+        start_idx = max(1, len(state.history) - 2)
+        for i, t in enumerate(state.history[-3:], start=start_idx):
             overall = t.evaluation.get("overall", "NA")
             lines.append(f"Turn {i}: ({t.difficulty}) Q: {t.question[:80]}... | overall={overall}")
         return "\n".join(lines)
