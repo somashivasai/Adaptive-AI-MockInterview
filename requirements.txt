@@ -1,6 +1,7 @@
 python-dotenv
 agent-framework
 python-docx
-python-dotenv 
-fastapi             # HTTP API
-uvicorn 
+fastapi
+uvicorn
+python-multipart
+azure.ai.evaluation==1.15.0

@@ -45,6 +45,37 @@ It Provides constructive, actionable feedback on every answer you provide. It hi
 **Deployed on Azure container app**
 ![alt text](image.png)
 
+**Tested the endpoint in postman**
+![alt text](image-2.png)
+
+**Feedback**
+![alt text](image-3.png)
+
+**Structured Evaluation**
+![alt text](image-4.png)
+
+
+### Evaluation using Azure AI Evaluation SDK and Foundry Agent Evaluators
+
+- Both are same interms of methods, functionality, usage, evaluation logic. 
+- But SDK is open source, runs in our code. 
+- Where as Foundry evaluation is platform side runs in azure service.
+
+
+SDK has different evaluators
+
+1. Relevance Evaluator
+2. Intent Resolution Evaluator
+3. Task Adherence Evaluator
+4. Response Completeness Evaluator
+5. Groundedness Evaluator
+6. F1 Score Evaluator
+7. BLEU Score Evaluator
+8. ToolCallAccuracyEvaluator
+9. Retrieval Evaluator and many more.
+
+But 
+![alt text](image-5.png)
 
 ### References:
 

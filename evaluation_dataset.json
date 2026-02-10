@@ -1,0 +1,69 @@
+[
+    {
+        "id": "interviewer_001",
+        "stage": "interviewer",
+        "job_description": "We are seeking a Data Scientist with 9 or more years of hands-on experience in data cleaning, transformation, and analysis using Python. The ideal candidate is comfortable working with large, messy datasets, has exposure to modern data technologies, and brings a strong analytical mindset. Experience with machine learning and LLMs is a strong plus. Data scientists with proven time-series forecasting portfolios. Candidates from energy, utility, or renewable sectors. Profiles showing ARIMA/SARIMAX/Prophet/LSTM experience. Evidence of weather-dependent forecasting projects. Production deployment of operational forecasting systems.",
+        "resume": "Developed predictive and forecasting models (ARIMA, Prophet, LSTM) for delinquency rates, credit defaults, and portfolio risk. Built production ML pipelines and low latency feature retrieval pipelines. Experience with CV pipelines, GANs, and large scale distributed ML workflows.",
+        "difficulty": "easy",
+        "expected": {
+            "task": "ask_time_series_forecasting_question",
+            "topic_keywords": [
+                "ARIMA",
+                "SARIMAX",
+                "forecasting",
+                "time-series",
+                "external regressors",
+                "seasonality"
+            ],
+            "domain_keywords": [
+                "production forecasting",
+                "real world forecasting",
+                "business forecasting use cases"
+            ],
+            "difficulty_level": "easy",
+            "question_type": "conceptual_or_applied_intro"
+        }
+    },
+    {
+        "id": "evaluator_001",
+        "stage": "evaluator",
+        "question": "What is the difference between ARIMA and SARIMAX models, and when would you use SARIMAX in a real production forecasting system?",
+        "answer": "Explains ARIMA clearly but gives limited explanation of SARIMAX external regressors and real-world usage scenarios.",
+        "expected": {
+            "overall_score_range": [
+                7.5,
+                9.0
+            ],
+            "must_identify_weaknesses": [
+                "external regressors",
+                "real world usage scenario",
+                "seasonality handling"
+            ],
+            "must_reference_jd": true,
+            "should_encourage_production_context": true
+        }
+    },
+    {
+        "id": "coach_001",
+        "stage": "coach",
+        "evaluation_summary": {
+            "overall": 8.4,
+            "weaknesses": [
+                "Incomplete SARIMAX explanation",
+                "Missing production forecasting example"
+            ],
+            "missed_jd_keywords": [
+                "external regressors",
+                "weather-dependent forecasting",
+                "production deployment"
+            ]
+        },
+        "expected": {
+            "actionable_feedback": true,
+            "mentions_weaknesses": true,
+            "provides_sample_answer": true,
+            "encourages_real_world_examples": true,
+            "grounded_in_resume": true
+        }
+    }
+]

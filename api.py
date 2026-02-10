@@ -1,10 +1,8 @@
-
 import uuid
 import logging
 from typing import Dict
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from dotenv import load_dotenv
 
 from agent_framework.azure import AzureOpenAIResponsesClient
@@ -20,40 +18,16 @@ logger = logging.getLogger("agentic-api")
 
 app = FastAPI(
     title="Agentic Interview API",
-    version="2.0.0",
+    version="2.1.0",
 )
 
-# Initialize Azure client + orchestrator (same as CLI)
 client = AzureOpenAIResponsesClient()
 orchestrator = InterviewOrchestrator(client)
 
 # -------------------------------------------------
-# In-memory session store
-# (Replace with Redis later if needed)
+# In-memory session store (Redis later)
 # -------------------------------------------------
 SESSION_STORE: Dict[str, InterviewState] = {}
-
-# -------------------------------------------------
-# Request / Response Models
-# -------------------------------------------------
-class StartInterviewRequest(BaseModel):
-    job_description: str
-    resume_text: str
-    difficulty: str = "medium"
-
-
-class StartInterviewResponse(BaseModel):
-    session_id: str
-    question: str
-
-
-class NextTurnRequest(BaseModel):
-    session_id: str
-
-
-class NextTurnResponse(BaseModel):
-    question: str
-
 
 # -------------------------------------------------
 # Health check
@@ -62,47 +36,63 @@ class NextTurnResponse(BaseModel):
 def health():
     return {"status": "ok"}
 
-
 # -------------------------------------------------
-# Start Interview (JD + Resume + Difficulty)
+# Start Interview
 # -------------------------------------------------
-@app.post("/interview/start", response_model=StartInterviewResponse)
-async def start_interview(req: StartInterviewRequest):
-    session_id = str(uuid.uuid4())
+@app.post("/interview/start")
+async def start_interview(
+    job_description: str = Form(...),
+    resume_file: UploadFile = File(...),
+    difficulty: str = Form("medium"),
+):
+    resume_text = (await resume_file.read()).decode("utf-8", errors="ignore")
 
     state = InterviewState(
-        jd_text=req.job_description,
-        resume_text=req.resume_text,
-        difficulty=req.difficulty,
+        jd_text=job_description,
+        resume_text=resume_text,
+        difficulty=difficulty,
     )
 
-    # First interviewer question
-    turn = await orchestrator.run_turn(state)
+    # FIRST QUESTION (no evaluation yet)
+    question = await orchestrator.ask_question(state)
 
+    state.current_question = question
+    session_id = str(uuid.uuid4())
     SESSION_STORE[session_id] = state
 
     logger.info(f"Interview started | session_id={session_id}")
 
-    return StartInterviewResponse(
-        session_id=session_id,
-        question=turn.question,
-    )
-
-
-
+    return {
+        "session_id": session_id,
+        "question": question,
+    }
 
 # -------------------------------------------------
-# Next Interview Turn (like pressing Enter)
+# Submit Answer → Evaluate + Next Question
 # -------------------------------------------------
-@app.post("/interview/next", response_model=NextTurnResponse)
-async def next_turn(req: NextTurnRequest):
-    state = SESSION_STORE.get(req.session_id)
-
+@app.post("/interview/answer")
+async def submit_answer(
+    session_id: str = Form(...),
+    answer: str = Form(...),
+):
+    state = SESSION_STORE.get(session_id)
     if not state:
         raise HTTPException(status_code=404, detail="Session not found")
 
-    turn = await orchestrator.run_turn(state)
-
-    return NextTurnResponse(
-        question=turn.question
+    # Evaluate + feedback
+    turn = await orchestrator.run_turn(
+        state=state,
+        question=state.current_question,
+        answer=answer,
     )
+
+    # Ask next question
+    next_question = await orchestrator.ask_question(state)
+    state.current_question = next_question
+
+    return {
+        "evaluation": turn.evaluation,
+        "feedback": turn.feedback,
+        "next_question": next_question,
+        "difficulty": state.difficulty,
+    }
