@@ -40,22 +40,22 @@ It Provides constructive, actionable feedback on every answer you provide. It hi
 - **Semantic Kernel :**  It is microsoft's lightweight SDK for integrating LLM's into applications including agent and workflow support.(state store, observability, failure recovery) .
 
 **The Image that is pushed into ACR**
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 
 **Deployed on Azure container app**
-![alt text](image.png)
+![alt text](images/image.png)
 
 **Tested the endpoint in postman**
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 **Feedback**
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 **Structured Evaluation**
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 
 
-### Evaluation using Azure AI Evaluation SDK and Foundry Agent Evaluators
+### Evaluation using Azure AI Evaluation SDK and Foundry Agentic AI Evaluators
 
 - Both are same interms of methods, functionality, usage, evaluation logic. 
 - But SDK is open source, runs in our code. 
@@ -74,12 +74,54 @@ SDK has different evaluators
 8. ToolCallAccuracyEvaluator
 9. Retrieval Evaluator and many more.
 
-But 
-![alt text](image-5.png)
+**But I have tried few of them mostly these are in preview and experimental stage.**
+![alt text](images/image-5.png)
+
+### LLM as a Judge Evaluation 
+
+```
+===== FINAL AVERAGE SCORES (1–10) =====
+
+INTERVIEWER
+  jd_relevance                  : 9.72
+  resume_alignment              : 9.24
+  difficulty_alignment          : 8.64
+  overall_interviewer_score     : 9.20
+
+EVALUATOR
+  score_reasonableness          : 8.12
+  weakness_identification       : 7.92
+  jd_alignment_consideration    : 7.36
+  overall_evaluator_score       : 7.80
+
+COACH
+  weakness_coverage             : 8.08
+  actionability                 : 8.52
+  grounding                     : 8.68
+  overall_coach_score           : 8.43
+
+Total Cases Evaluated: 25
+```
+
+### Evaluating with keyword overlap
+![alt text](images/image-6.png)
+
+### Cosine similarity evaluation
+![alt text](images/image-7.png)
+
+### Evaluated using Azure Gen AI Evaluation SDK Evaluate method
+
+**These are the results from metric dashboard of Microsoft foundry**
+![alt text](images/image-8.png)
+
+**Logs**
+![alt text](images/image-9.png)
+
 
 ### References:
 
 - https://learn.microsoft.com/en-us/semantic-kernel/concepts/plugins/?pivots=programming-language-python
 - https://microsoft.github.io/autogen/stable//index.html?utm_source=chatgpt.com
 - https://github.com/microsoft/agent-framework/tree/main/python
-- https://learn.microsoft.com/en-us/azure/container-apps/overview
+- https://learn.microsoft.com/en-us/azure/container-apps/overview 
+- https://learn.microsoft.com/en-us/python/api/overview/azure/ai-evaluation-readme?view=azure-python&viewFallbackFrom=foundry-classic

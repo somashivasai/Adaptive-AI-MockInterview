@@ -1,69 +1,1456 @@
-[
-    {
-        "id": "interviewer_001",
-        "stage": "interviewer",
-        "job_description": "We are seeking a Data Scientist with 9 or more years of hands-on experience in data cleaning, transformation, and analysis using Python. The ideal candidate is comfortable working with large, messy datasets, has exposure to modern data technologies, and brings a strong analytical mindset. Experience with machine learning and LLMs is a strong plus. Data scientists with proven time-series forecasting portfolios. Candidates from energy, utility, or renewable sectors. Profiles showing ARIMA/SARIMAX/Prophet/LSTM experience. Evidence of weather-dependent forecasting projects. Production deployment of operational forecasting systems.",
-        "resume": "Developed predictive and forecasting models (ARIMA, Prophet, LSTM) for delinquency rates, credit defaults, and portfolio risk. Built production ML pipelines and low latency feature retrieval pipelines. Experience with CV pipelines, GANs, and large scale distributed ML workflows.",
-        "difficulty": "easy",
-        "expected": {
-            "task": "ask_time_series_forecasting_question",
-            "topic_keywords": [
-                "ARIMA",
-                "SARIMAX",
-                "forecasting",
-                "time-series",
-                "external regressors",
-                "seasonality"
-            ],
-            "domain_keywords": [
-                "production forecasting",
-                "real world forecasting",
-                "business forecasting use cases"
-            ],
-            "difficulty_level": "easy",
-            "question_type": "conceptual_or_applied_intro"
-        }
-    },
-    {
-        "id": "evaluator_001",
-        "stage": "evaluator",
-        "question": "What is the difference between ARIMA and SARIMAX models, and when would you use SARIMAX in a real production forecasting system?",
-        "answer": "Explains ARIMA clearly but gives limited explanation of SARIMAX external regressors and real-world usage scenarios.",
-        "expected": {
-            "overall_score_range": [
-                7.5,
-                9.0
-            ],
-            "must_identify_weaknesses": [
-                "external regressors",
-                "real world usage scenario",
-                "seasonality handling"
-            ],
-            "must_reference_jd": true,
-            "should_encourage_production_context": true
-        }
-    },
-    {
-        "id": "coach_001",
-        "stage": "coach",
-        "evaluation_summary": {
-            "overall": 8.4,
-            "weaknesses": [
-                "Incomplete SARIMAX explanation",
-                "Missing production forecasting example"
-            ],
-            "missed_jd_keywords": [
-                "external regressors",
-                "weather-dependent forecasting",
-                "production deployment"
-            ]
+{
+    "dataset_name": "agentic_interview_groundtruth",
+    "cases": [
+        {
+            "case_id": "CASE-006",
+            "difficulty": "easy",
+            "job_description": {
+                "title": "Junior Data Scientist",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Junior Data Scientist role focuses on supporting healthcare claims processing through data analysis and basic machine learning. Responsibilities include writing SQL queries, performing data cleaning and preprocessing in Python, building simple predictive models, and collaborating with senior team members to improve data quality and reporting accuracy."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nExperience working extensively with Python and SQL for data analysis and model development. Built data preprocessing pipelines, performed exploratory data analysis, and supported ML model training across multiple domains. Delivered analytics dashboards and collaborated with cross-functional stakeholders."
+            },
+            "interviewer": {
+                "question": "How do you usually handle missing values when you are preparing a dataset for analysis?"
+            },
+            "candidate": {
+                "answer": "I normally drop the rows that have missing values so the dataset is clean."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 4,
+                    "jd_alignment": 5,
+                    "depth": 3,
+                    "structure": 4,
+                    "evidence": 3,
+                    "overall": 4
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Simple and understandable answer appropriate for an entry-level role."
+                    ],
+                    "weaknesses": [
+                        "Does not mention alternative approaches such as imputation.",
+                        "No discussion of impact on bias or data loss."
+                    ],
+                    "missed_jd_keywords": [
+                        "imputation",
+                        "data quality"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You gave a clear and straightforward response that shows basic awareness of data cleaning."
+                    ],
+                    "what_to_improve": [
+                        "Dropping rows can lead to data loss, especially in healthcare datasets.",
+                        "You should mention other options such as mean, median, or model-based imputation."
+                    ],
+                    "sample_answer": "When handling missing values, I first analyze how much data is missing and whether it is random. For small amounts of missing data, dropping rows may be acceptable. In other cases, I would use imputation techniques such as mean or median replacement, or domain-specific defaults, to preserve as much information as possible.",
+                    "next_focus_area": [
+                        "Data imputation techniques",
+                        "Understanding bias introduced by missing data"
+                    ]
+                }
+            }
         },
-        "expected": {
-            "actionable_feedback": true,
-            "mentions_weaknesses": true,
-            "provides_sample_answer": true,
-            "encourages_real_world_examples": true,
-            "grounded_in_resume": true
+        {
+            "case_id": "CASE-007",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "AI/ML Engineer (Python, GenAI)",
+                "location": "Hybrid",
+                "employment_type": "Contract",
+                "full_text": "This role involves building and deploying AI and Generative AI applications using Python. Responsibilities include designing NLP pipelines, building RAG-based systems, working with vector databases, creating APIs with FastAPI, and deploying AI services on cloud platforms."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDesigned and deployed RAG-based chatbots using LangChain and vector databases. Built FastAPI services for AI inference and deployed them on AWS. Experience working with embeddings, document chunking, and prompt design."
+            },
+            "interviewer": {
+                "question": "How would you design a document chunking strategy for a RAG system, and what factors would influence your choice?"
+            },
+            "candidate": {
+                "answer": "I would split documents into fixed-size chunks so they fit within the token limit of the model."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 7,
+                    "jd_alignment": 6,
+                    "depth": 4,
+                    "structure": 6,
+                    "evidence": 3,
+                    "overall": 5
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Recognizes the need to manage token limits."
+                    ],
+                    "weaknesses": [
+                        "Does not consider semantic boundaries or overlap.",
+                        "No mention of evaluation or retrieval quality impact."
+                    ],
+                    "missed_jd_keywords": [
+                        "semantic chunking",
+                        "overlap",
+                        "retrieval quality"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly identified token limits as a constraint in RAG systems."
+                    ],
+                    "what_to_improve": [
+                        "Fixed-size chunking alone often hurts retrieval quality.",
+                        "You should consider semantic boundaries and overlapping chunks."
+                    ],
+                    "sample_answer": "When designing a chunking strategy, I consider both token limits and semantic structure. Instead of fixed-size chunks, I prefer splitting documents by sections or paragraphs and adding overlap to preserve context. I then evaluate retrieval quality to tune chunk size and overlap for the specific use case.",
+                    "next_focus_area": [
+                        "Semantic chunking techniques",
+                        "Evaluating retrieval impact of chunking choices"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-008",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Agentic AI Engineer",
+                "location": "Charlotte, NC",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on building agentic AI systems using LLM orchestration patterns such as planners, routers, tool-using agents, and guardrails. Responsibilities include designing multi-agent workflows, integrating tool calling, implementing human-in-the-loop controls, and grounding responses using RAG pipelines."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDesigned multi-agent systems using LangGraph with planner, executor, and validator agents. Implemented tool calling and context routing using Model Context Protocol (MCP). Built RAG pipelines with observability and evaluation."
+            },
+            "interviewer": {
+                "question": "How would you design guardrails in a multi-agent system to prevent incorrect or unsafe tool usage in production?"
+            },
+            "candidate": {
+                "answer": "I would test the system thoroughly and make sure the agents behave correctly."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 1,
+                    "jd_alignment": 2,
+                    "depth": 1,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 1
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Acknowledges the importance of correctness and safety."
+                    ],
+                    "weaknesses": [
+                        "Does not describe specific guardrail mechanisms.",
+                        "No mention of validation, confidence thresholds, or human-in-the-loop."
+                    ],
+                    "missed_jd_keywords": [
+                        "guardrails",
+                        "tool validation",
+                        "human-in-the-loop"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You recognized that safety and correctness are critical in agentic systems."
+                    ],
+                    "what_to_improve": [
+                        "The answer lacked concrete mechanisms for enforcing guardrails.",
+                        "You did not mention validation, confidence thresholds, or escalation strategies."
+                    ],
+                    "sample_answer": "In a multi-agent system, I would implement guardrails by validating tool inputs and outputs, enforcing schema checks, and applying confidence thresholds before execution. High-risk actions would trigger human-in-the-loop review. I would also log and monitor tool usage patterns to detect anomalies and continuously refine guardrail policies.",
+                    "next_focus_area": [
+                        "Tool validation and schema enforcement",
+                        "Human-in-the-loop design for agentic systems"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-009",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Machine Learning Platform Engineer",
+                "location": "Chicago, IL",
+                "employment_type": "Contract",
+                "full_text": "The ML Platform Engineer is responsible for building scalable MLOps platforms, including CI/CD pipelines, model versioning, monitoring, and deployment using Docker, Kubernetes, and cloud services."
+            },
+            "resume": {
+                "full_text": "AWS GenAI Engineer\n\nBuilt ML platforms using SageMaker, MLflow, Docker, and Kubernetes. Implemented CI/CD pipelines and monitoring for ML workflows."
+            },
+            "interviewer": {
+                "question": "How would you manage model versioning and rollback in a production ML platform?"
+            },
+            "candidate": {
+                "answer": "I would store the models somewhere and redeploy an older one if needed."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 1,
+                    "jd_alignment": 0,
+                    "depth": 1,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 1
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Understands the need to revert models when issues occur."
+                    ],
+                    "weaknesses": [
+                        "No mention of registries, versioning metadata, or automated rollback.",
+                        "Does not address monitoring triggers."
+                    ],
+                    "missed_jd_keywords": [
+                        "model registry",
+                        "MLflow",
+                        "rollback automation"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You recognized the importance of being able to revert models in production."
+                    ],
+                    "what_to_improve": [
+                        "Your answer lacked structure and tooling details.",
+                        "You did not explain how rollback decisions are triggered."
+                    ],
+                    "sample_answer": "I would use a model registry such as MLflow to track versions, metadata, and performance metrics. Deployment pipelines would reference specific model versions, allowing safe rollback if monitoring detects performance degradation. Rollback decisions would be automated based on predefined thresholds.",
+                    "next_focus_area": [
+                        "Model registries and metadata",
+                        "Automated rollback strategies"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-010",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Senior AI/ML Engineer (AWS GenAI & MLOps)",
+                "location": "Jersey City, NJ",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on building large-scale AI and GenAI systems on AWS, including multi-agent architectures, RAG pipelines, and enterprise MLOps infrastructure. Responsibilities include model evaluation, A/B testing, automated retraining, and monitoring for drift and performance degradation."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nArchitected GenAI platforms on AWS using SageMaker, Bedrock, and multi-agent orchestration. Implemented MLOps pipelines with CI/CD, monitoring, and automated retraining."
+            },
+            "interviewer": {
+                "question": "How would you design an automated retraining pipeline that avoids degrading model performance over time?"
+            },
+            "candidate": {
+                "answer": "I would retrain the model whenever new data comes in so it stays updated."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 1,
+                    "jd_alignment": 1,
+                    "depth": 2,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 1
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Recognizes the importance of keeping models updated."
+                    ],
+                    "weaknesses": [
+                        "No discussion of validation, drift detection, or safeguards.",
+                        "Does not mention evaluation gates or rollback."
+                    ],
+                    "missed_jd_keywords": [
+                        "drift detection",
+                        "evaluation gates",
+                        "A/B testing"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly identified retraining as necessary for long-term model health."
+                    ],
+                    "what_to_improve": [
+                        "Retraining blindly on new data can degrade performance.",
+                        "You did not mention evaluation or rollback safeguards."
+                    ],
+                    "sample_answer": "I would design an automated retraining pipeline that triggers on detected data or performance drift. New models would be trained and evaluated against a fixed validation set and current production models. Only models that pass predefined quality thresholds would be promoted, with A/B testing used to validate improvements before full rollout.",
+                    "next_focus_area": [
+                        "Drift detection techniques",
+                        "Safe deployment and evaluation gates"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-011",
+            "difficulty": "easy",
+            "job_description": {
+                "title": "Data Scientist",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Data Scientist role supports analytics and basic machine learning initiatives. Responsibilities include data cleaning, exploratory data analysis, feature engineering, building simple predictive models, and communicating insights to stakeholders using Python and SQL."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nExperience with Python, SQL, data preprocessing, exploratory analysis, and building basic ML models. Worked with cross-functional teams to deliver analytical insights."
+            },
+            "interviewer": {
+                "question": "Can you explain what exploratory data analysis is and why it is important before building a model?"
+            },
+            "candidate": {
+                "answer": "EDA is when we look at the data using charts and statistics to understand it before training a model."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 6,
+                    "jd_alignment": 7,
+                    "depth": 4,
+                    "structure": 6,
+                    "evidence": 3,
+                    "overall": 5
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Correctly identifies the purpose of EDA.",
+                        "Appropriate explanation for an easy-level question."
+                    ],
+                    "weaknesses": [
+                        "Does not give concrete examples of EDA techniques.",
+                        "No mention of detecting outliers or data quality issues."
+                    ],
+                    "missed_jd_keywords": [
+                        "outliers",
+                        "data quality"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly explained the goal of exploratory data analysis in simple terms."
+                    ],
+                    "what_to_improve": [
+                        "You could strengthen your answer by giving examples of specific EDA techniques.",
+                        "Mentioning how EDA helps detect data quality issues would add depth."
+                    ],
+                    "sample_answer": "Exploratory data analysis involves using summary statistics and visualizations to understand the structure and quality of a dataset. During EDA, I look at distributions, correlations, missing values, and outliers to identify potential issues and guide feature engineering before training a model.",
+                    "next_focus_area": [
+                        "Common EDA techniques",
+                        "Identifying data quality issues during analysis"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-012",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Generative AI Engineer",
+                "location": "Newark, NJ",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on building enterprise semantic search and RAG systems using LLMs, embeddings, vector databases, and FastAPI microservices. Responsibilities include designing ingestion pipelines, embedding generation, retrieval, and evaluation of response quality."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nBuilt RAG-based semantic search systems using embeddings and vector databases. Developed FastAPI services for inference and retrieval."
+            },
+            "interviewer": {
+                "question": "How would you evaluate the quality of a semantic search system beyond just manual inspection?"
+            },
+            "candidate": {
+                "answer": "I would ask users if the results look good and fix issues based on feedback."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 3,
+                    "jd_alignment": 2,
+                    "depth": 2,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 2
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Acknowledges the importance of user feedback."
+                    ],
+                    "weaknesses": [
+                        "No objective metrics mentioned.",
+                        "Does not discuss offline evaluation or benchmarks."
+                    ],
+                    "missed_jd_keywords": [
+                        "precision@k",
+                        "recall@k",
+                        "offline evaluation"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You recognized that user feedback is valuable for improving search quality."
+                    ],
+                    "what_to_improve": [
+                        "Relying only on user feedback is slow and subjective.",
+                        "You should mention quantitative evaluation metrics."
+                    ],
+                    "sample_answer": "In addition to user feedback, I would evaluate semantic search quality using offline metrics such as precision@k and recall@k on a labeled dataset. This allows faster iteration and objective comparison between models. User feedback can then be used as a complementary signal in production.",
+                    "next_focus_area": [
+                        "Search evaluation metrics",
+                        "Offline benchmarking techniques"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-013",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Machine Learning Platform Engineer",
+                "location": "Chicago, IL",
+                "employment_type": "Contract",
+                "full_text": "The ML Platform Engineer designs and operates scalable MLOps platforms. Responsibilities include CI/CD, model registries, monitoring, experiment tracking, and reliable deployment of ML models using cloud-native infrastructure."
+            },
+            "resume": {
+                "full_text": "AWS GenAI Engineer\n\nBuilt ML platforms with Docker, Kubernetes, CI/CD pipelines, and MLflow for experiment tracking and deployment."
+            },
+            "interviewer": {
+                "question": "How would you detect and respond to silent model performance degradation in a production ML platform?"
+            },
+            "candidate": {
+                "answer": "If users complain or metrics drop, I would retrain the model."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 1,
+                    "jd_alignment": 1,
+                    "depth": 2,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 1
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Recognizes that performance degradation needs corrective action."
+                    ],
+                    "weaknesses": [
+                        "Does not describe proactive detection mechanisms.",
+                        "No mention of monitoring or alerting."
+                    ],
+                    "missed_jd_keywords": [
+                        "data drift",
+                        "performance monitoring",
+                        "alerts"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly identified retraining as a possible response to degraded performance."
+                    ],
+                    "what_to_improve": [
+                        "Waiting for user complaints is risky.",
+                        "You should explain how degradation is detected proactively."
+                    ],
+                    "sample_answer": "To detect silent degradation, I would continuously monitor model performance metrics and data distributions for drift. Alerts would trigger when thresholds are breached, prompting investigation or retraining. Retraining would only occur after validating the new model against the current production baseline.",
+                    "next_focus_area": [
+                        "Data and concept drift detection",
+                        "Automated monitoring and alerting"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-014",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "AI/ML Engineer (ServiceNow)",
+                "location": "Dallas, TX",
+                "employment_type": "Contract",
+                "full_text": "This role involves building AI/ML solutions integrated with the ServiceNow platform. Responsibilities include model deployment, prompt engineering, API integrations, and operating ML models in production using MLOps best practices."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nExperience building ML models, deploying APIs, and operating models in production environments using Python and cloud platforms."
+            },
+            "interviewer": {
+                "question": "What challenges do you anticipate when deploying ML models integrated with an enterprise platform like ServiceNow?"
+            },
+            "candidate": {
+                "answer": "There could be some integration issues and performance problems."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 2,
+                    "jd_alignment": 2,
+                    "depth": 2,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 2
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Acknowledges integration and performance as concerns."
+                    ],
+                    "weaknesses": [
+                        "Answer is vague and lacks concrete examples.",
+                        "No mention of security or governance."
+                    ],
+                    "missed_jd_keywords": [
+                        "authentication",
+                        "latency",
+                        "governance"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You identified integration and performance as key challenges."
+                    ],
+                    "what_to_improve": [
+                        "Your answer was too high level for a production-focused role.",
+                        "Security and governance considerations were missing."
+                    ],
+                    "sample_answer": "When integrating ML models with ServiceNow, challenges include API latency, authentication, and ensuring data governance. I would design secure APIs, monitor performance closely, and ensure model behavior aligns with enterprise compliance requirements.",
+                    "next_focus_area": [
+                        "Enterprise system integration",
+                        "Security and governance in ML deployments"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-015",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Principal Data Scientist",
+                "location": "Vero Beach, FL",
+                "employment_type": "Contract",
+                "full_text": "The Principal Data Scientist leads advanced analytics initiatives, designs complex models, mentors team members, and ensures models are reliable, explainable, and production-ready."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nLed end-to-end ML initiatives across multiple domains, including model development, deployment, monitoring, and mentoring junior team members."
+            },
+            "interviewer": {
+                "question": "How do you balance model complexity and explainability when deploying models in regulated environments?"
+            },
+            "candidate": {
+                "answer": "I usually try to keep models simple so they are easier to explain."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 2,
+                    "jd_alignment": 2,
+                    "depth": 2,
+                    "structure": 2,
+                    "evidence": 1,
+                    "overall": 2
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Recognizes the importance of explainability."
+                    ],
+                    "weaknesses": [
+                        "Does not discuss trade-offs or techniques to explain complex models.",
+                        "Lacks mention of tools such as SHAP or LIME."
+                    ],
+                    "missed_jd_keywords": [
+                        "model explainability",
+                        "SHAP",
+                        "regulatory requirements"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You acknowledged the importance of explainability in regulated settings."
+                    ],
+                    "what_to_improve": [
+                        "Your answer oversimplified the trade-off between performance and explainability.",
+                        "You did not mention concrete explainability techniques."
+                    ],
+                    "sample_answer": "In regulated environments, I balance complexity and explainability by selecting models appropriate to the risk level. When complex models are needed, I use explainability tools like SHAP to provide transparency and document decision rationale for stakeholders and regulators.",
+                    "next_focus_area": [
+                        "Explainable AI techniques",
+                        "Regulatory considerations in model deployment"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-016",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Senior Azure GenAI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on designing and operating enterprise-scale Generative AI systems on Microsoft Azure. The engineer will be responsible for building secure, production-grade Retrieval-Augmented Generation (RAG) solutions using Azure OpenAI, Azure AI Search, and supporting Azure services.\n\nResponsibilities include architecting end-to-end RAG pipelines covering document ingestion, chunking strategies, embedding generation, hybrid/vector retrieval, and grounded response generation with citations. The role requires strong experience implementing tool/function calling, multi-turn conversational memory, and agent orchestration patterns. The engineer will design evaluation frameworks to measure grounding quality, hallucination rates, retrieval relevance, latency, and cost. Strong emphasis is placed on Azure-native security (RBAC, Managed Identity, Key Vault), CI/CD automation, and operational monitoring using Azure Monitor and Application Insights."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer | AT&T | Dallas, TX\n\nDesigned and deployed production-grade Generative AI systems in Python, building LLM-powered agents and orchestration workflows using LangChain and LangGraph to support autonomous reasoning and tool execution across telecom and enterprise domains.\n\nArchitected enterprise RAG pipelines integrating embeddings, vector databases, and hybrid retrieval strategies, significantly improving response accuracy while reducing hallucinations and retrieval drift.\n\nDesigned and implemented GraphRAG solutions by combining vector similarity search with knowledge graph traversal to enable multi-hop reasoning over complex entity relationships.\n\nBuilt microservices using Python and FastAPI, containerized with Docker, and deployed on Kubernetes. Implemented observability pipelines capturing prompts, retrieved context, tool calls, and responses to support evaluation and debugging.\n\nCollaborated with security and platform teams to integrate RBAC, secrets management, and governed access to enterprise data sources."
+            },
+            "interviewer": {
+                "question": "How would you design an end-to-end evaluation framework to continuously measure grounding quality, hallucination risk, and retrieval relevance in a large-scale Azure-based RAG system?"
+            },
+            "candidate": {
+                "answer": "To evaluate a large-scale RAG system, I would design a layered evaluation framework. Offline, I would start by evaluating the retriever using metrics like Recall@k and MRR on a curated dataset to ensure relevant documents are consistently retrieved. For generation, I would assess grounding by verifying citation overlap between retrieved chunks and generated responses, and track hallucination rates on a labeled evaluation set.\n\nIn production, I would continuously monitor latency, token usage, error rates, and user feedback signals using Azure Monitor and Application Insights. Any significant change to chunking strategies, embeddings, or prompts would go through controlled A/B testing before full rollout. Over time, I would use logged failures and user feedback to expand the evaluation dataset and refine metrics."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 9,
+                    "depth": 9,
+                    "structure": 8,
+                    "evidence": 8,
+                    "overall": 9
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Provides a clear offline and online evaluation strategy.",
+                        "Mentions concrete retrieval and grounding metrics.",
+                        "Demonstrates production-scale thinking with monitoring and A/B testing."
+                    ],
+                    "weaknesses": [
+                        "Could expand further on security-related evaluation concerns."
+                    ],
+                    "missed_jd_keywords": [
+                        "Managed Identity"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You clearly articulated both offline and production evaluation strategies.",
+                        "Your answer demonstrates strong ownership of production RAG systems."
+                    ],
+                    "what_to_improve": [
+                        "You could strengthen the answer by explicitly addressing security and access control considerations in evaluation.",
+                        "Mentioning Azure-native tools earlier would improve clarity."
+                    ],
+                    "sample_answer": "For an enterprise Azure-based RAG system, I would implement a layered evaluation framework. Offline, I would measure retriever performance using Recall@k and MRR on a curated dataset and evaluate grounding by checking citation overlap and hallucination rates. In production, I would monitor latency, token usage, and error rates using Azure Monitor and Application Insights. All changes to retrieval, prompts, or embeddings would be validated through controlled A/B testing, with logged failures continuously feeding back into the evaluation dataset.",
+                    "next_focus_area": [
+                        "Security-aware evaluation",
+                        "Automated grounding metrics"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-017",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Machine Learning Platform Engineer",
+                "location": "Chicago, IL",
+                "employment_type": "Contract",
+                "full_text": "The ML Platform Engineer is responsible for designing and operating scalable MLOps platforms that support model training, deployment, monitoring, and retraining across multiple teams. This role emphasizes CI/CD automation, experiment tracking, model registries, and reliable rollback strategies using cloud-native infrastructure.\n\nThe engineer will work closely with data scientists and ML engineers to ensure models can be deployed safely, monitored continuously, and improved iteratively without disrupting production systems."
+            },
+            "resume": {
+                "full_text": "AWS GenAI Engineer\n\nArchitected ML platforms using AWS SageMaker, MLflow, Docker, and Kubernetes. Built CI/CD pipelines for model training and deployment, implemented experiment tracking, and integrated monitoring dashboards to track model performance over time.\n\nWorked with cross-functional teams to productionize models and ensure reliable rollback and retraining strategies."
+            },
+            "interviewer": {
+                "question": "How would you design a model versioning and rollback strategy to safely deploy new models in a production ML platform?"
+            },
+            "candidate": {
+                "answer": "I would store all trained models and redeploy an older model if the new one causes issues. I would also keep track of which version is currently live."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 6,
+                    "jd_alignment": 6,
+                    "depth": 4,
+                    "structure": 5,
+                    "evidence": 3,
+                    "overall": 5
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Recognizes the need for versioning and rollback."
+                    ],
+                    "weaknesses": [
+                        "Lacks tooling details such as model registries.",
+                        "Does not mention automated triggers or monitoring-based rollback."
+                    ],
+                    "missed_jd_keywords": [
+                        "model registry",
+                        "MLflow",
+                        "automated rollback"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly identified rollback as a critical safety mechanism."
+                    ],
+                    "what_to_improve": [
+                        "Your answer lacked implementation detail and structure.",
+                        "You did not explain how rollback decisions would be triggered."
+                    ],
+                    "sample_answer": "I would use a model registry such as MLflow to version models along with metadata and evaluation metrics. Deployment pipelines would reference explicit model versions, enabling fast rollback when monitoring detects performance degradation. Automated rollback rules based on predefined thresholds would ensure safety without manual intervention.",
+                    "next_focus_area": [
+                        "Model registries",
+                        "Monitoring-driven rollback"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-018",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Agentic AI Engineer",
+                "location": "Charlotte, NC",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on building agentic AI systems using multi-agent orchestration patterns such as planners, routers, tool-using agents, and guardrails. The engineer will design workflows that integrate tool calling, human-in-the-loop review, and retrieval-based grounding.\n\nThe role emphasizes reliability, safety, and governance of agent behavior in production environments."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDesigned multi-agent systems using LangGraph with planner, executor, and validator agents. Implemented tool calling and structured context routing using Model Context Protocol (MCP). Built RAG pipelines with observability and evaluation layers."
+            },
+            "interviewer": {
+                "question": "How would you design guardrails and escalation mechanisms in a multi-agent system to prevent unsafe or incorrect tool execution in production?"
+            },
+            "candidate": {
+                "answer": "I would put checks around the tools and review outputs to make sure they are correct before executing anything important. If something looks wrong, I would stop the workflow."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 5,
+                    "jd_alignment": 5,
+                    "depth": 3,
+                    "structure": 5,
+                    "evidence": 2,
+                    "overall": 4
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Acknowledges the need for checks and safety."
+                    ],
+                    "weaknesses": [
+                        "Does not specify concrete guardrail mechanisms.",
+                        "No mention of confidence thresholds or human-in-the-loop escalation."
+                    ],
+                    "missed_jd_keywords": [
+                        "guardrails",
+                        "human-in-the-loop",
+                        "confidence thresholds"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly emphasized safety and correctness in agent workflows."
+                    ],
+                    "what_to_improve": [
+                        "Your answer remained too abstract for a senior agentic role.",
+                        "You should describe specific guardrail and escalation patterns."
+                    ],
+                    "sample_answer": "In a multi-agent system, I would implement guardrails by validating tool inputs and outputs against schemas, enforcing confidence thresholds before execution, and routing high-risk actions to human review. I would also log and monitor tool usage patterns to detect anomalies and continuously refine guardrail policies based on observed failures.",
+                    "next_focus_area": [
+                        "Guardrail design patterns",
+                        "Human-in-the-loop escalation"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-019",
+            "difficulty": "easy",
+            "job_description": {
+                "title": "Data Scientist",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Data Scientist role focuses on data analysis, feature engineering, and building baseline predictive models. The role supports analytics initiatives by cleaning data, performing exploratory analysis, and communicating insights to stakeholders."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nStrong experience with Python, SQL, data preprocessing, exploratory data analysis, and feature engineering. Delivered analytical insights and dashboards across multiple domains."
+            },
+            "interviewer": {
+                "question": "Why is feature scaling important before training certain machine learning models?"
+            },
+            "candidate": {
+                "answer": "Feature scaling helps models perform better by making sure features are on the same scale."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 6,
+                    "jd_alignment": 6,
+                    "depth": 4,
+                    "structure": 6,
+                    "evidence": 3,
+                    "overall": 5
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Correctly identifies the purpose of feature scaling."
+                    ],
+                    "weaknesses": [
+                        "Does not mention which models are sensitive to scaling."
+                    ],
+                    "missed_jd_keywords": [
+                        "gradient descent",
+                        "distance-based models"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly explained the basic reason for feature scaling."
+                    ],
+                    "what_to_improve": [
+                        "Your answer could be stronger with concrete examples."
+                    ],
+                    "sample_answer": "Feature scaling is important because many algorithms, such as gradient descent–based models and distance-based models, are sensitive to the magnitude of input features. Scaling ensures that no single feature dominates the learning process.",
+                    "next_focus_area": [
+                        "Model sensitivity to feature scale",
+                        "Common scaling techniques"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-020",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Generative AI Engineer",
+                "location": "Bay Area, CA",
+                "employment_type": "Contract",
+                "full_text": "This role focuses on designing and deploying Generative AI applications using LLMs, embeddings, and vector databases. Responsibilities include building RAG pipelines, optimizing prompts, and ensuring reliable deployment and monitoring of AI services."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDeveloped RAG pipelines using LangChain and vector databases. Built FastAPI services and optimized prompts for quality and latency. Deployed AI services on cloud platforms."
+            },
+            "interviewer": {
+                "question": "How would you evaluate prompt changes to ensure they improve response quality without introducing regressions?"
+            },
+            "candidate": {
+                "answer": "I would test the new prompt and see if the responses look better before using it in production."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 6,
+                    "jd_alignment": 6,
+                    "depth": 4,
+                    "structure": 5,
+                    "evidence": 3,
+                    "overall": 5
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Acknowledges the need to validate prompt changes."
+                    ],
+                    "weaknesses": [
+                        "Relies on subjective evaluation only.",
+                        "No mention of controlled testing or metrics."
+                    ],
+                    "missed_jd_keywords": [
+                        "A/B testing",
+                        "evaluation metrics"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You recognized that prompt changes should be validated before deployment."
+                    ],
+                    "what_to_improve": [
+                        "Manual inspection alone does not scale.",
+                        "You should mention structured evaluation and controlled experiments."
+                    ],
+                    "sample_answer": "To evaluate prompt changes, I would compare the new prompt against the existing one using a fixed evaluation dataset and quality metrics. I would then run controlled A/B tests in production to validate improvements while monitoring latency and error rates.",
+                    "next_focus_area": [
+                        "Prompt evaluation techniques",
+                        "Controlled experimentation"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-021",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Principal Generative AI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Principal Generative AI Engineer is responsible for architecting and leading the development of large-scale, enterprise-grade GenAI systems. This role focuses on designing Retrieval-Augmented Generation (RAG) pipelines, agentic AI workflows, and evaluation frameworks that ensure reliability, scalability, and governance.\n\nResponsibilities include designing ingestion pipelines for unstructured data, implementing hybrid and vector retrieval strategies, building multi-agent systems with tool calling and guardrails, and defining evaluation metrics to measure grounding quality, hallucination risk, latency, and cost. The engineer will work closely with platform, security, and product teams to deploy solutions using cloud-native infrastructure, CI/CD pipelines, and observability tooling."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer | AT&T\n\nLed the design and deployment of enterprise-scale Generative AI platforms supporting internal knowledge assistants and autonomous workflows. Architected RAG pipelines integrating embeddings, vector databases, and hybrid retrieval to ground LLM responses in trusted data sources.\n\nBuilt agentic systems using LangGraph, implementing planner, executor, and validator agents with structured tool calling and memory management. Designed evaluation pipelines to track hallucination rates, retrieval relevance, latency, and user feedback.\n\nDeveloped Python and FastAPI microservices, containerized with Docker and deployed on Kubernetes. Collaborated with security teams to integrate RBAC, secrets management, and audit logging."
+            },
+            "interviewer": {
+                "question": "How would you design an evaluation strategy that ensures both factual grounding and long-term reliability of an enterprise RAG system as data and usage scale?"
+            },
+            "candidate": {
+                "answer": "To ensure factual grounding and long-term reliability, I would design evaluation as a continuous process rather than a one-time check. Offline, I would curate a representative evaluation dataset and measure retriever performance using metrics such as Recall@k and MRR, ensuring relevant documents are consistently surfaced. For generation quality, I would evaluate grounding by checking whether responses are supported by retrieved context and track hallucination rates on sampled outputs.\n\nIn production, I would instrument the system to log retrieved documents, prompts, responses, and user interactions. These logs would feed dashboards tracking latency, token usage, error rates, and user feedback trends. As data and usage scale, I would periodically refresh the evaluation dataset using real failure cases and validate changes to retrieval, chunking, or prompts through controlled A/B testing before deployment."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 9,
+                    "depth": 9,
+                    "structure": 8,
+                    "evidence": 8,
+                    "overall": 9
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Demonstrates strong understanding of continuous evaluation.",
+                        "Covers both offline metrics and production monitoring.",
+                        "Considers scaling challenges and feedback loops."
+                    ],
+                    "weaknesses": [
+                        "Security considerations could be mentioned more explicitly."
+                    ],
+                    "missed_jd_keywords": [
+                        "governance",
+                        "access control"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You framed evaluation as an ongoing lifecycle, which is critical for enterprise systems.",
+                        "Your answer balanced offline rigor with production monitoring."
+                    ],
+                    "what_to_improve": [
+                        "Explicitly connecting evaluation to governance and access control would strengthen the answer."
+                    ],
+                    "sample_answer": "For an enterprise RAG system, I would implement continuous evaluation across offline and production stages. Offline, I would track retrieval metrics such as Recall@k and grounding scores on a curated dataset. In production, I would log retrieved context, responses, and feedback, monitor latency and hallucination trends, and use A/B testing to validate changes. Governance and access control would be incorporated to ensure only authorized data sources influence responses.",
+                    "next_focus_area": [
+                        "Evaluation-driven governance",
+                        "Scaling evaluation pipelines"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-022",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Senior Machine Learning Engineer",
+                "location": "Austin, TX",
+                "employment_type": "Contract",
+                "full_text": "The Senior Machine Learning Engineer designs and deploys production ML systems, working closely with data scientists and platform teams. Responsibilities include feature engineering, model deployment, monitoring, and iterative improvement of models in production.\n\nThis role emphasizes operational excellence, including CI/CD automation, monitoring for data and concept drift, and safe rollout strategies."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nDesigned and deployed ML models across multiple domains using Python and cloud-native tooling. Implemented feature pipelines, model monitoring, and CI/CD workflows. Collaborated with stakeholders to iterate on models based on performance metrics."
+            },
+            "interviewer": {
+                "question": "How would you monitor a deployed ML model to detect data drift and decide when retraining is necessary?"
+            },
+            "candidate": {
+                "answer": "To monitor data drift, I would track changes in feature distributions over time and compare them to the training data baseline. Metrics such as population stability index or distribution distance measures can help identify drift. I would also monitor model performance metrics like accuracy or error rates in production. Retraining decisions would be based on a combination of detected drift and performance degradation rather than time-based schedules."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 8,
+                    "jd_alignment": 8,
+                    "depth": 7,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 7
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Mentions both data drift and performance monitoring.",
+                        "Demonstrates understanding of retraining triggers."
+                    ],
+                    "weaknesses": [
+                        "Could discuss automation and alerting in more detail."
+                    ],
+                    "missed_jd_keywords": [
+                        "alerting",
+                        "CI/CD integration"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You correctly linked data drift detection to retraining decisions.",
+                        "Your answer showed awareness of multiple monitoring signals."
+                    ],
+                    "what_to_improve": [
+                        "Adding details about automated alerts and CI/CD integration would improve completeness."
+                    ],
+                    "sample_answer": "I would monitor feature distributions using drift metrics such as PSI and track production performance metrics in real time. Automated alerts would trigger when thresholds are breached, and retraining would be initiated only after validating the new model against the current baseline through the CI/CD pipeline.",
+                    "next_focus_area": [
+                        "Automated monitoring pipelines",
+                        "CI/CD integration for retraining"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-023",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Lead Agentic AI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Lead Agentic AI Engineer designs and governs multi-agent AI systems in production. Responsibilities include agent orchestration, tool calling, guardrail enforcement, human-in-the-loop workflows, and evaluation of agent behavior under real-world conditions.\n\nThe role emphasizes safety, reliability, and governance of autonomous systems."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDesigned multi-agent systems using LangGraph with planner, executor, and validator agents. Implemented structured tool calling, guardrails, and evaluation pipelines to monitor agent decisions and outcomes in production."
+            },
+            "interviewer": {
+                "question": "How would you evaluate whether an autonomous agent system is behaving safely and reliably over time?"
+            },
+            "candidate": {
+                "answer": "I would evaluate agent behavior by logging all decisions, tool calls, and outcomes, then reviewing these logs to identify failure patterns. Over time, I would define metrics for unsafe actions, incorrect tool usage, and escalation frequency. I would also periodically run controlled simulations to test how agents respond to edge cases and update guardrails based on observed failures."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 8,
+                    "depth": 8,
+                    "structure": 7,
+                    "evidence": 7,
+                    "overall": 8
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Addresses safety and reliability directly.",
+                        "Mentions logging, metrics, and simulation."
+                    ],
+                    "weaknesses": [
+                        "Could mention human-in-the-loop escalation more explicitly."
+                    ],
+                    "missed_jd_keywords": [
+                        "human-in-the-loop",
+                        "governance"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You demonstrated a strong understanding of evaluating autonomous behavior.",
+                        "Using simulations shows proactive risk management."
+                    ],
+                    "what_to_improve": [
+                        "Explicitly describing human escalation paths would strengthen governance."
+                    ],
+                    "sample_answer": "To evaluate agent safety, I would log decisions, tool calls, and outcomes, define metrics for unsafe actions, and monitor trends over time. Human-in-the-loop escalation would be triggered for high-risk actions, and controlled simulations would continuously test agent behavior under edge cases.",
+                    "next_focus_area": [
+                        "Human escalation design",
+                        "Agent governance frameworks"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-024",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Senior Data Scientist",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Senior Data Scientist leads analytical initiatives, builds predictive models, and ensures insights are translated into business impact. Responsibilities include feature engineering, model evaluation, and mentoring junior team members."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nLed analytics and ML initiatives, built predictive models, evaluated model performance, and collaborated with stakeholders to deliver insights."
+            },
+            "interviewer": {
+                "question": "How do you decide which evaluation metric is most appropriate for a given business problem?"
+            },
+            "candidate": {
+                "answer": "I start by understanding the business objective and the cost of different types of errors. Based on that, I select metrics that align with business impact, such as precision, recall, or RMSE. I also validate the metric choice with stakeholders to ensure alignment."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 8,
+                    "jd_alignment": 8,
+                    "depth": 7,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 7
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Links evaluation metrics to business goals.",
+                        "Shows stakeholder awareness."
+                    ],
+                    "weaknesses": [
+                        "Could provide a concrete example."
+                    ],
+                    "missed_jd_keywords": [
+                        "cost-sensitive evaluation"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You clearly connected metrics to business impact."
+                    ],
+                    "what_to_improve": [
+                        "Including a concrete example would strengthen your explanation."
+                    ],
+                    "sample_answer": "I choose evaluation metrics by first understanding the business objective and error costs. For example, in fraud detection, recall may be prioritized to catch as many fraud cases as possible, while precision ensures we minimize false alarms. I validate these choices with stakeholders to align technical metrics with business impact.",
+                    "next_focus_area": [
+                        "Cost-sensitive evaluation",
+                        "Metric trade-offs"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-025",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Senior MLOps Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Senior MLOps Engineer builds and maintains infrastructure to support model deployment, monitoring, retraining, and governance. Responsibilities include CI/CD, observability, model registries, and safe rollout strategies."
+            },
+            "resume": {
+                "full_text": "AWS GenAI Engineer\n\nBuilt MLOps platforms with CI/CD pipelines, model registries, monitoring dashboards, and automated retraining workflows."
+            },
+            "interviewer": {
+                "question": "How would you design observability for an ML system to quickly diagnose failures and performance regressions?"
+            },
+            "candidate": {
+                "answer": "I would design observability by logging inputs, predictions, and outcomes across the ML pipeline. These logs would feed dashboards tracking latency, error rates, and model performance metrics. When regressions occur, I would trace them back to data changes or deployment events to diagnose root causes."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 8,
+                    "depth": 7,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 8
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Covers logging and diagnostics.",
+                        "Shows system-level thinking."
+                    ],
+                    "weaknesses": [
+                        "Could discuss alerting and automation in more detail."
+                    ],
+                    "missed_jd_keywords": [
+                        "alerting",
+                        "root cause analysis"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You demonstrated a solid understanding of ML observability."
+                    ],
+                    "what_to_improve": [
+                        "Adding alerting and automation would strengthen operational readiness."
+                    ],
+                    "sample_answer": "I would implement observability by logging inputs, predictions, and outcomes, and monitoring latency, error rates, and performance metrics. Automated alerts would notify teams of regressions, and traceability would allow rapid root cause analysis tied to data or deployment changes.",
+                    "next_focus_area": [
+                        "Alerting strategies",
+                        "Automated root cause analysis"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-026",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Senior Generative AI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Senior Generative AI Engineer designs and deploys LLM-powered applications for enterprise use cases. Responsibilities include building Retrieval-Augmented Generation (RAG) pipelines, prompt optimization, embedding strategies, and monitoring GenAI systems in production.\n\nThe role requires close collaboration with platform and product teams to ensure GenAI services are reliable, scalable, and cost-effective, with a strong emphasis on evaluation and observability."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer | AT&T\n\nDesigned and deployed enterprise GenAI applications using Python, LangChain, and vector databases. Built RAG pipelines with hybrid retrieval and prompt optimization. Implemented observability to track latency, cost, and response quality in production.\n\nCollaborated with platform teams to scale GenAI services and improve reliability."
+            },
+            "interviewer": {
+                "question": "How would you evaluate whether prompt optimizations are genuinely improving response quality in a production GenAI system?"
+            },
+            "candidate": {
+                "answer": "To evaluate prompt optimizations, I would start by defining clear quality criteria tied to the use case, such as factual accuracy, relevance, and completeness. Offline, I would run both the old and new prompts against a fixed evaluation dataset and compare performance using structured scoring or human review.\n\nIn production, I would deploy prompt changes through controlled A/B tests, monitoring quality metrics, latency, and cost. User feedback and failure cases would be logged and reviewed to ensure that improvements are consistent and do not introduce regressions over time."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 8,
+                    "jd_alignment": 8,
+                    "depth": 7,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 7
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Describes both offline and online evaluation approaches.",
+                        "Considers cost and latency alongside quality."
+                    ],
+                    "weaknesses": [
+                        "Could mention automated metrics in more detail."
+                    ],
+                    "missed_jd_keywords": [
+                        "automated evaluation",
+                        "monitoring dashboards"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You clearly explained how to validate prompt changes safely.",
+                        "Including both offline testing and A/B testing shows production awareness."
+                    ],
+                    "what_to_improve": [
+                        "Your answer could be strengthened by mentioning automated quality metrics."
+                    ],
+                    "sample_answer": "I would evaluate prompt optimizations by comparing old and new prompts on a fixed evaluation dataset using quality metrics and structured review. In production, I would run controlled A/B tests while monitoring response quality, latency, and cost to ensure improvements are consistent and sustainable.",
+                    "next_focus_area": [
+                        "Automated prompt evaluation metrics",
+                        "Long-term monitoring of prompt changes"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-027",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Lead ML Platform Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Lead ML Platform Engineer designs and governs ML platforms supporting multiple teams. Responsibilities include CI/CD automation, model registries, monitoring, drift detection, and safe deployment strategies.\n\nThe role emphasizes reliability, scalability, and governance of production ML systems."
+            },
+            "resume": {
+                "full_text": "AWS GenAI Engineer\n\nLed development of ML platforms using Docker, Kubernetes, MLflow, and CI/CD pipelines. Implemented monitoring and drift detection to ensure long-term model reliability."
+            },
+            "interviewer": {
+                "question": "How would you design governance controls to ensure ML models deployed by multiple teams remain reliable and compliant?"
+            },
+            "candidate": {
+                "answer": "To ensure governance, I would enforce standardized deployment pipelines and require all models to be registered with metadata and evaluation results. Monitoring would track model performance and data drift across teams.\n\nAccess controls and approval workflows would ensure only validated models are promoted, and regular audits would help maintain compliance and reliability."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 8,
+                    "depth": 8,
+                    "structure": 7,
+                    "evidence": 7,
+                    "overall": 8
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Addresses governance, monitoring, and access control.",
+                        "Demonstrates platform-level thinking."
+                    ],
+                    "weaknesses": [
+                        "Could mention cross-team education or documentation."
+                    ],
+                    "missed_jd_keywords": [
+                        "compliance reporting"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You demonstrated strong understanding of platform governance.",
+                        "Your answer balanced control with scalability."
+                    ],
+                    "what_to_improve": [
+                        "Adding documentation and enablement strategies would improve adoption."
+                    ],
+                    "sample_answer": "I would implement governance by standardizing CI/CD pipelines, enforcing model registry usage with evaluation metadata, and monitoring performance and drift across teams. Approval workflows and audits would ensure compliance, while documentation and training would help teams follow best practices.",
+                    "next_focus_area": [
+                        "Compliance reporting",
+                        "Cross-team enablement"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-028",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Senior Data Scientist",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Senior Data Scientist develops predictive models and analytical solutions to drive business decisions. Responsibilities include feature engineering, model evaluation, stakeholder communication, and ensuring models align with business objectives."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nDeveloped predictive models, evaluated performance, and worked closely with business stakeholders to align models with business goals."
+            },
+            "interviewer": {
+                "question": "How do you explain model evaluation results to non-technical stakeholders?"
+            },
+            "candidate": {
+                "answer": "When explaining evaluation results to non-technical stakeholders, I focus on business impact rather than technical metrics. I translate metrics like accuracy or recall into what they mean for decisions, risk, or revenue.\n\nI also use visualizations and concrete examples to show how the model behaves in real scenarios, ensuring stakeholders understand both strengths and limitations."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 8,
+                    "jd_alignment": 8,
+                    "depth": 7,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 7
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Shows strong communication skills.",
+                        "Focuses on business impact."
+                    ],
+                    "weaknesses": [
+                        "Could mention handling stakeholder concerns explicitly."
+                    ],
+                    "missed_jd_keywords": [
+                        "stakeholder alignment"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You effectively emphasized business impact over technical detail."
+                    ],
+                    "what_to_improve": [
+                        "Mentioning how you address stakeholder concerns would add depth."
+                    ],
+                    "sample_answer": "I explain evaluation results by focusing on business outcomes, using visualizations and real examples. I also proactively address stakeholder concerns by discussing trade-offs and limitations in a clear, non-technical way.",
+                    "next_focus_area": [
+                        "Stakeholder communication strategies"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-029",
+            "difficulty": "hard",
+            "job_description": {
+                "title": "Staff Agentic AI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Staff Agentic AI Engineer designs highly autonomous AI systems with strong safety, reliability, and governance guarantees. Responsibilities include multi-agent orchestration, tool calling, guardrails, evaluation of agent behavior, and incident response."
+            },
+            "resume": {
+                "full_text": "Gen AI Engineer\n\nDesigned advanced agentic systems with LangGraph, tool calling, guardrails, and evaluation frameworks to monitor agent decisions and outcomes in production."
+            },
+            "interviewer": {
+                "question": "How would you respond to a production incident caused by incorrect autonomous agent behavior?"
+            },
+            "candidate": {
+                "answer": "In the event of a production incident, I would first disable or limit the affected agent workflows to prevent further impact. I would analyze logs and traces to identify the root cause, whether it was a tool failure, prompt issue, or missing guardrail.\n\nAfter mitigating the issue, I would update guardrails, improve evaluation coverage, and add incident-specific tests to prevent recurrence. Finally, I would document the incident and share learnings with the team."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 9,
+                    "jd_alignment": 9,
+                    "depth": 8,
+                    "structure": 8,
+                    "evidence": 7,
+                    "overall": 9
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Demonstrates strong incident response thinking.",
+                        "Considers both mitigation and prevention."
+                    ],
+                    "weaknesses": [
+                        "Could mention user communication explicitly."
+                    ],
+                    "missed_jd_keywords": [
+                        "incident communication"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You outlined a clear and structured incident response process.",
+                        "Your answer balanced immediate mitigation with long-term prevention."
+                    ],
+                    "what_to_improve": [
+                        "Explicitly addressing user and stakeholder communication would improve completeness."
+                    ],
+                    "sample_answer": "In a production incident, I would immediately limit the affected agent workflows, investigate logs and traces to identify root causes, and apply temporary safeguards. After resolution, I would strengthen guardrails, expand evaluation coverage, and document the incident, including communication to stakeholders.",
+                    "next_focus_area": [
+                        "Incident communication",
+                        "Post-incident review processes"
+                    ]
+                }
+            }
+        },
+        {
+            "case_id": "CASE-030",
+            "difficulty": "medium",
+            "job_description": {
+                "title": "Senior AI Engineer",
+                "location": "Remote",
+                "employment_type": "Contract",
+                "full_text": "The Senior AI Engineer builds and deploys AI services across multiple domains. Responsibilities include model deployment, monitoring, evaluation, and collaboration with cross-functional teams to deliver reliable AI solutions."
+            },
+            "resume": {
+                "full_text": "Senior AI/ML Engineer\n\nBuilt and deployed AI services, monitored performance, and collaborated with product and engineering teams to deliver reliable solutions."
+            },
+            "interviewer": {
+                "question": "How do you balance delivery speed with reliability when deploying AI systems to production?"
+            },
+            "candidate": {
+                "answer": "I balance speed and reliability by using incremental releases and strong evaluation. I start with a minimal solution, validate it through testing and monitoring, and gradually expand functionality. Automation and CI/CD help maintain speed without sacrificing reliability."
+            },
+            "evaluator": {
+                "human_scores": {
+                    "relevance": 8,
+                    "jd_alignment": 8,
+                    "depth": 5,
+                    "structure": 7,
+                    "evidence": 6,
+                    "overall": 7
+                },
+                "human_rationale": {
+                    "strengths": [
+                        "Demonstrates pragmatic engineering mindset.",
+                        "Balances speed and safety."
+                    ],
+                    "weaknesses": [
+                        "Could mention rollback strategies explicitly."
+                    ],
+                    "missed_jd_keywords": [
+                        "rollback"
+                    ]
+                }
+            },
+            "coach": {
+                "human_feedback": {
+                    "what_you_did_well": [
+                        "You showed a thoughtful balance between speed and reliability."
+                    ],
+                    "what_to_improve": [
+                        "Explicitly mentioning rollback strategies would strengthen your answer."
+                    ],
+                    "sample_answer": "I balance speed and reliability by using incremental deployments, strong evaluation, and monitoring. CI/CD pipelines enable fast iteration, while rollback strategies and alerts ensure reliability is maintained.",
+                    "next_focus_area": [
+                        "Rollback strategies",
+                        "Progressive deployment techniques"
+                    ]
+                }
+            }
         }
-    }
-]
+    ]
+}

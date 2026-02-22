@@ -1,172 +1,269 @@
 import json
 import asyncio
+from statistics import mean
 from typing import Dict, Any
 
 from agent_framework.azure import AzureOpenAIResponsesClient
+from agent_framework import ChatAgent
+
 from app.orchestrator import InterviewOrchestrator
 from app.state import InterviewState
 
 
 # ---------------------------------
-# Load evaluation dataset
+# Load dataset
 # ---------------------------------
 with open("evaluation_dataset.json", "r") as f:
-    EVAL_DATASET = json.load(f)
+    DATASET = json.load(f)
+
+CASES = DATASET["cases"]
 
 
+# ---------------------------------
+# Clients
+# ---------------------------------
 client = AzureOpenAIResponsesClient()
 orchestrator = InterviewOrchestrator(client)
-
-from agent_framework import ChatAgent
 
 judge_agent = ChatAgent(
     chat_client=client,
     name="JudgeAgent",
     instructions="""
-You are an evaluation judge.
-Return ONLY JSON.
+You are an expert human evaluator.
+Return ONLY valid JSON.
+All scores must be integers from 1 to 10.
 """
 )
 
-# ---------------------------------
-# Generic LLM Judge
-# ---------------------------------
-async def llm_judge(prompt: str):
-    result = await judge_agent.run(prompt)
-    return result.text
+
+async def llm_judge(prompt: str, retries: int = 3) -> Dict[str, Any]:
+    last_error = None
+
+    for attempt in range(retries):
+        try:
+            result = await judge_agent.run(prompt)
+            text = (result.text or "").strip()
+
+            if not text:
+                raise ValueError("Empty response from LLM")
+
+            # Try direct JSON parse
+            return json.loads(text)
+
+        except Exception as e:
+            last_error = e
+            await asyncio.sleep(1)  # brief backoff
+
+    raise RuntimeError(
+        f"LLM judge failed after {retries} retries. Last error: {last_error}"
+    )
 
 
-
 # ---------------------------------
-# 1️ Interviewer Evaluation
+# Interviewer Evaluation
 # ---------------------------------
-async def evaluate_interviewer(item):
+async def evaluate_interviewer(case: Dict) -> Dict[str, float]:
     state = InterviewState(
-        jd_text=item["job_description"],
-        resume_text=item["resume"],
-        difficulty=item["difficulty"]
+        jd_text=case["job_description"]["full_text"],
+        resume_text=case["resume"]["full_text"],
+        difficulty=case["difficulty"]
     )
 
     question = await orchestrator.ask_question(state)
 
-    judge_prompt = f"""
-You are evaluating an interview question.
+    prompt = f"""
+Evaluate the interview question quality.
+
+JOB DESCRIPTION:
+{case["job_description"]["full_text"]}
+
+RESUME:
+{case["resume"]["full_text"]}
+
+DIFFICULTY:
+{case["difficulty"]}
 
 QUESTION:
 {question}
 
-EXPECTED TASK:
-{item['expected']['task']}
+Score from 1–10:
+- jd_relevance
+- resume_alignment
+- difficulty_alignment
 
-EXPECTED TOPICS:
-{item['expected']['topic_keywords']}
-
-EXPECTED DIFFICULTY:
-{item['expected']['difficulty_level']}
-
-Rate from 1–5:
-- Task adherence
-- Topic relevance
-- Difficulty alignment
-
-Return JSON with keys:
-task_adherence, topic_relevance, difficulty_alignment, comments
+Return JSON:
+jd_relevance, resume_alignment, difficulty_alignment
 """
 
-    evaluation = await llm_judge(judge_prompt)
+    scores = await llm_judge(prompt)
 
     return {
-        "id": item["id"],
-        "question": question,
-        "evaluation": evaluation
+        "jd_relevance": scores["jd_relevance"],
+        "resume_alignment": scores["resume_alignment"],
+        "difficulty_alignment": scores["difficulty_alignment"]
     }
 
 
 # ---------------------------------
-# 2️ Evaluator Agent Evaluation
+# Evaluator Evaluation
 # ---------------------------------
-async def evaluate_evaluator(item):
-    judge_prompt = f"""
-You are validating an evaluation of a candidate answer.
+async def evaluate_evaluator(case: Dict) -> Dict[str, float]:
+    prompt = f"""
+Evaluate the evaluator's judgment quality.
 
 QUESTION:
-{item['question']}
+{case["interviewer"]["question"]}
 
 ANSWER:
-{item['answer']}
+{case["candidate"]["answer"]}
 
-EXPECTED SCORE RANGE:
-{item['expected']['overall_score_range']}
+HUMAN SCORES:
+{case["evaluator"]["human_scores"]}
 
-EXPECTED WEAKNESSES:
-{item['expected']['must_identify_weaknesses']}
+HUMAN WEAKNESSES:
+{case["evaluator"]["human_rationale"]["weaknesses"]}
 
-Check:
-- Is the score reasonable?
-- Are weaknesses correctly identified?
-- Is JD alignment mentioned?
+Score from 1–10:
+- score_reasonableness
+- weakness_identification
+- jd_alignment_consideration
 
 Return JSON:
-valid (true/false), justification
+score_reasonableness, weakness_identification, jd_alignment_consideration
 """
 
-    evaluation = await llm_judge(judge_prompt)
+    scores = await llm_judge(prompt)
 
     return {
-        "id": item["id"],
-        "evaluation": evaluation
+        "score_reasonableness": scores["score_reasonableness"],
+        "weakness_identification": scores["weakness_identification"],
+        "jd_alignment_consideration": scores["jd_alignment_consideration"]
     }
 
 
 # ---------------------------------
-# 3️ Coach Feedback Evaluation
+# Coach Evaluation
 # ---------------------------------
-async def evaluate_coach(item):
-    judge_prompt = f"""
-You are evaluating coaching feedback quality.
+async def evaluate_coach(case: Dict) -> Dict[str, float]:
+    prompt = f"""
+Evaluate the coaching feedback quality.
 
-EVALUATION SUMMARY:
-{item['evaluation_summary']}
+JOB DESCRIPTION:
+{case["job_description"]["full_text"]}
 
-EXPECTED:
-- Actionable feedback
-- Weakness coverage
-- Sample answer
-- Grounded in resume
+RESUME:
+{case["resume"]["full_text"]}
+
+EVALUATOR WEAKNESSES:
+{case["evaluator"]["human_rationale"]["weaknesses"]}
+
+COACH FEEDBACK:
+{case["coach"]["human_feedback"]}
+
+Score from 1–10:
+- weakness_coverage
+- actionability
+- grounding
 
 Return JSON:
-actionable (true/false),
-grounded (true/false),
-clarity_score (1-5),
-comments
+weakness_coverage, actionability, grounding
 """
 
-    evaluation = await llm_judge(judge_prompt)
+    scores = await llm_judge(prompt)
 
     return {
-        "id": item["id"],
-        "evaluation": evaluation
+        "weakness_coverage": scores["weakness_coverage"],
+        "actionability": scores["actionability"],
+        "grounding": scores["grounding"]
     }
 
 
 # ---------------------------------
-# Run All Evaluations
+# Run & Aggregate
 # ---------------------------------
 async def run_all():
-    results = []
+    interviewer_metrics = {
+        "jd_relevance": [],
+        "resume_alignment": [],
+        "difficulty_alignment": []
+    }
 
-    for item in EVAL_DATASET:
-        if item["stage"] == "interviewer":
-            results.append(await evaluate_interviewer(item))
-        elif item["stage"] == "evaluator":
-            results.append(await evaluate_evaluator(item))
-        elif item["stage"] == "coach":
-            results.append(await evaluate_coach(item))
+    evaluator_metrics = {
+        "score_reasonableness": [],
+        "weakness_identification": [],
+        "jd_alignment_consideration": []
+    }
 
-    print("\n===== EVALUATION RESULTS =====\n")
-    for r in results:
-        print(r)
-        print("-" * 80)
+    coach_metrics = {
+        "weakness_coverage": [],
+        "actionability": [],
+        "grounding": []
+    }
+    for case in CASES:
+    # -------- Interviewer --------
+        interviewer_scores = await evaluate_interviewer(case)
+
+        if not isinstance(interviewer_scores, dict):
+            raise TypeError(
+                f"evaluate_interviewer must return dict, got {type(interviewer_scores)}"
+            )
+
+        for k in interviewer_metrics:
+            interviewer_metrics[k].append(interviewer_scores[k])
+
+    # -------- Evaluator --------
+        evaluator_scores = await evaluate_evaluator(case)
+
+        if not isinstance(evaluator_scores, dict):
+            raise TypeError(
+                f"evaluate_evaluator must return dict, got {type(evaluator_scores)}"
+            )
+
+        for k in evaluator_metrics:
+            evaluator_metrics[k].append(evaluator_scores[k])
+
+    # -------- Coach --------
+        coach_scores = await evaluate_coach(case)
+
+        if not isinstance(coach_scores, dict):
+            raise TypeError(
+                f"evaluate_coach must return dict, got {type(coach_scores)}"
+            )
+
+        for k in coach_metrics:
+            coach_metrics[k].append(coach_scores[k])
+
+    # -------- Compute averages --------
+    def avg(values):
+        return mean(values) if values else 0.0
+
+    interviewer_avgs = {k: avg(v) for k, v in interviewer_metrics.items()}
+    evaluator_avgs = {k: avg(v) for k, v in evaluator_metrics.items()}
+    coach_avgs = {k: avg(v) for k, v in coach_metrics.items()}
+
+    interviewer_overall = avg(interviewer_avgs.values())
+    evaluator_overall = avg(evaluator_avgs.values())
+    coach_overall = avg(coach_avgs.values())
+
+    # -------- Print results --------
+    print("\n===== FINAL AVERAGE SCORES (1–10) =====\n")
+
+    print("INTERVIEWER")
+    for k, v in interviewer_avgs.items():
+        print(f"  {k:30s}: {v:.2f}")
+    print(f"  {'overall_interviewer_score':30s}: {interviewer_overall:.2f}\n")
+
+    print("EVALUATOR")
+    for k, v in evaluator_avgs.items():
+        print(f"  {k:30s}: {v:.2f}")
+    print(f"  {'overall_evaluator_score':30s}: {evaluator_overall:.2f}\n")
+
+    print("COACH")
+    for k, v in coach_avgs.items():
+        print(f"  {k:30s}: {v:.2f}")
+    print(f"  {'overall_coach_score':30s}: {coach_overall:.2f}\n")
+
+    print(f"Total Cases Evaluated: {len(CASES)}")
 
 
 if __name__ == "__main__":
