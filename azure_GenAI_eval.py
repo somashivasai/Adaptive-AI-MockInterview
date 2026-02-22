@@ -5,10 +5,6 @@ Runs Azure built-in evaluators separately for:
 1. Interviewer
 2. Evaluator
 3. Coach
-
-NOTE:
-- This does NOT replace deterministic or cosine metrics
-- This is for observability / sanity checks / dashboards
 """
 
 from azure.ai.evaluation import evaluate
